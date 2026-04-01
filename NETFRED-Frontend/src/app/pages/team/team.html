@@ -1,0 +1,102 @@
+<div class="team-page">
+  <div class="team-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-badge">
+        <i class="fas fa-users"></i>
+        <span>الفريق</span>
+      </div>
+      <h1 class="page-title">تعرّف على فريق NetFred</h1>
+      <p class="page-description">
+        فريق متخصص من الخبراء في الأمن السيبراني وتطوير البرمجيات
+      </p>
+    </div>
+
+    <!-- Team Stats -->
+    <div class="team-stats">
+      <div *ngFor="let stat of stats" class="stat-card">
+        <i [class]="stat.icon"></i>
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+
+    <!-- Team Members Grid -->
+    <div class="team-section">
+      <h2 class="section-title">أعضاء الفريق</h2>
+      <div class="team-grid">
+        <app-team-member
+          *ngFor="let member of teamMembers; let i = index"
+          [member]="member"
+          [index]="i">
+        </app-team-member>
+      </div>
+    </div>
+
+    <!-- Our Values -->
+    <div class="values-section">
+      <h2 class="section-title">قيمنا ومبادئنا</h2>
+      <div class="values-grid">
+        <div *ngFor="let value of values" class="value-card">
+          <div class="value-icon">
+            <i [class]="value.icon"></i>
+          </div>
+          <h3 class="value-title">{{ value.title }}</h3>
+          <p class="value-description">{{ value.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Join Us Section -->
+    <div class="join-section">
+      <div class="join-card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h2 class="join-title">هل تريد الانضمام إلينا؟</h2>
+        <p class="join-description">
+          نحن نبحث دائماً عن مواهب جديدة للانضمام إلى فريقنا. إذا كنت شغوفاً بالأمن السيبراني
+          وتريد المساهمة في حماية خصوصية المستخدمين، نحن نرحب بك!
+        </p>
+        <div class="join-buttons">
+          <a href="mailto:careers@netfred.com" class="btn-primary">
+            <i class="fas fa-envelope"></i>
+            <span>تواصل معنا</span>
+          </a>
+          <a href="https://github.com/netfred" target="_blank" class="btn-secondary">
+            <i class="fab fa-github"></i>
+            <span>ساهم على GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Section -->
+    <div class="support-section">
+      <div class="support-content">
+        <div class="support-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="support-text">
+          <h3>ادعم المشروع</h3>
+          <p>NetFred مشروع مفتوح المصدر ومجاني بالكامل. دعمك يساعدنا على الاستمرار في التطوير</p>
+        </div>
+        <div class="support-actions">
+          <button class="support-btn">
+            <i class="fas fa-star"></i>
+            <span>ضع نجمة على GitHub</span>
+          </button>
+          <button class="support-btn">
+            <i class="fas fa-share-alt"></i>
+            <span>شارك المشروع</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="page-background">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+</div>

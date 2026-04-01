@@ -1,0 +1,148 @@
+<div class="download-page">
+  <div class="download-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-badge">
+        <i class="fas fa-download"></i>
+        <span>التحميل</span>
+      </div>
+      <h1 class="page-title">حمّل NetFred الآن</h1>
+      <p class="page-description">
+        ابدأ رحلتك نحو خصوصية وأمان أفضل على الإنترنت
+      </p>
+    </div>
+
+    <!-- Download Stats -->
+    <div class="download-stats">
+      <div *ngFor="let stat of stats" class="stat-item">
+        <i [class]="stat.icon"></i>
+        <div class="stat-content">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Platform Selection -->
+    <div class="platform-section">
+      <h2 class="section-title">اختر نظام التشغيل</h2>
+      <div class="platform-selector">
+        <button 
+          *ngFor="let option of downloadOptions"
+          class="platform-btn"
+          [class.active]="selectedPlatform === option.platform"
+          (click)="selectPlatform(option.platform)">
+          <i [class]="option.icon" [style.color]="option.color"></i>
+          <span>{{ getPlatformName(option.platform) }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Download Card -->
+    <div class="download-card">
+      <div class="card-content">
+        <div class="card-header">
+          <div class="platform-info">
+            <i [class]="getSelectedOption().icon" [style.color]="getSelectedOption().color"></i>
+            <div class="info-text">
+              <h3 class="platform-name">{{ getPlatformName(getSelectedOption().platform) }}</h3>
+              <div class="platform-details">
+                <span class="detail-item">
+                  <i class="fas fa-tag"></i>
+                  {{ getSelectedOption().version }}
+                </span>
+                <span class="detail-item">
+                  <i class="fas fa-hdd"></i>
+                  {{ getSelectedOption().size }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <button class="download-main-btn" (click)="downloadFile()">
+            <i class="fas fa-download"></i>
+            <span>تحميل الآن</span>
+          </button>
+        </div>
+
+        <div class="card-body">
+          <h4 class="requirements-title">متطلبات النظام:</h4>
+          <ul class="requirements-list">
+            <li *ngFor="let req of getSelectedOption().requirements">
+              <i class="fas fa-check-circle"></i>
+              <span>{{ req }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Installation Steps -->
+    <div class="installation-section">
+      <h2 class="section-title">خطوات التثبيت</h2>
+      <div class="steps-grid">
+        <div *ngFor="let step of installationSteps" class="step-card">
+          <div class="step-number">{{ step.step }}</div>
+          <div class="step-icon">
+            <i [class]="step.icon"></i>
+          </div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-section">
+      <h2 class="section-title">لماذا NetFred؟</h2>
+      <div class="features-grid">
+        <div *ngFor="let feature of features" class="feature-item">
+          <div class="feature-icon">
+            <i [class]="feature.icon"></i>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="info-cards">
+      <div class="info-card">
+        <i class="fas fa-shield-alt"></i>
+        <h3>مفتوح المصدر</h3>
+        <p>الكود متاح على GitHub للمراجعة والمساهمة</p>
+        <a href="https://github.com/netfred" target="_blank" class="info-link">
+          زيارة GitHub
+          <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-book"></i>
+        <h3>التوثيق</h3>
+        <p>دليل شامل لاستخدام جميع مميزات النظام</p>
+        <a href="#" class="info-link">
+          قراءة التوثيق
+          <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-comments"></i>
+        <h3>المجتمع</h3>
+        <p>انضم لمجتمعنا واحصل على الدعم الفني</p>
+        <a href="#" class="info-link">
+          انضم الآن
+          <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="page-background">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+</div>

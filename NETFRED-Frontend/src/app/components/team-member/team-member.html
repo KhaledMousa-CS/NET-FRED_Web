@@ -1,0 +1,47 @@
+<div class="team-member-card" [style.animation-delay]="index * 0.1 + 's'">
+  <!-- Member Image -->
+  <div class="member-image-wrapper">
+    <img 
+      [src]="member.image" 
+      [alt]="member.name"
+      class="member-image"
+      loading="lazy">
+    <div class="image-overlay">
+      <div class="social-links" *ngIf="member.social">
+        <a 
+          *ngFor="let socialItem of member.social | keyvalue"
+          [href]="getSocialLink(socialItem.key, socialItem.value? socialItem.value : '#')"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="socialItem.key"
+          class="social-link">
+          <i [class]="getSocialIcon(socialItem.key)"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member Info -->
+  <div class="member-info">
+    <h3 class="member-name">{{ member.name }}</h3>
+    <p class="member-role">{{ member.role }}</p>
+    
+    <p class="member-bio" *ngIf="member.bio">
+      {{ member.bio }}
+    </p>
+
+    <!-- Skills -->
+    <div class="member-skills" *ngIf="member.skills && member.skills.length > 0">
+      <span 
+        *ngFor="let skill of member.skills" 
+        class="skill-tag">
+        {{ skill }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Decorative Elements -->
+  <div class="card-glow"></div>
+  <div class="corner-accent corner-top-right"></div>
+  <div class="corner-accent corner-bottom-left"></div>
+</div>

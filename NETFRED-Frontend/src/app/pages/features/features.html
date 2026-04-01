@@ -1,0 +1,209 @@
+<div class="features-page">
+  <div class="features-container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-badge">
+        <i class="fas fa-star"></i>
+        <span>المميزات</span>
+      </div>
+      <h1 class="page-title">حماية متقدمة بذكاء اصطناعي</h1>
+      <p class="page-description">
+        NetFred يجمع بين أحدث تقنيات الأمن السيبراني والذكاء الاصطناعي لتوفير حماية شاملة
+      </p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div *ngFor="let stat of stats" class="stat-card">
+        <i [class]="stat.icon"></i>
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+
+    <!-- Main Features Section -->
+    <div class="main-features-section">
+      <h2 class="section-title">المميزات الرئيسية</h2>
+      
+      <div class="features-layout">
+        <!-- Features Navigation -->
+        <div class="features-nav">
+          <button 
+            *ngFor="let feature of mainFeatures; let i = index"
+            class="feature-nav-item"
+            [class.active]="selectedFeature === i"
+            (click)="selectFeature(i)"
+            [style.--feature-color]="feature.color">
+            <div class="nav-icon">
+              <i [class]="feature.icon"></i>
+            </div>
+            <div class="nav-text">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+            </div>
+            <i class="fas fa-chevron-left nav-arrow"></i>
+          </button>
+        </div>
+
+        <!-- Feature Details -->
+        <div class="feature-details">
+          <div class="details-card" [style.--feature-color]="getSelectedFeature().color">
+            <div class="details-header">
+              <div class="header-icon">
+                <i [class]="getSelectedFeature().icon"></i>
+              </div>
+              <div class="header-text">
+                <h2>{{ getSelectedFeature().title }}</h2>
+                <p>{{ getSelectedFeature().description }}</p>
+              </div>
+            </div>
+
+            <div class="details-content">
+              <h3 class="content-title">التفاصيل:</h3>
+              <ul class="details-list">
+                <li *ngFor="let detail of getSelectedFeature().details">
+                  <div class="detail-icon">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+                  <span>{{ detail }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="details-visual">
+              <div class="visual-placeholder">
+                <i [class]="getSelectedFeature().icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-it-works-section">
+      <h2 class="section-title">كيف يعمل النظام؟</h2>
+      <div class="workflow-container">
+        <div class="workflow-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <i class="fas fa-network-wired"></i>
+            <h3>تغيير الهوية</h3>
+            <p>يبدأ النظام بتغيير عنوان MAC وإخفاء IP الحقيقي</p>
+          </div>
+        </div>
+
+        <div class="workflow-arrow">
+          <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <i class="fas fa-eye"></i>
+            <h3>المراقبة المستمرة</h3>
+            <p>مراقبة حركة البيانات وكشف أي نشاط مشبوه</p>
+          </div>
+        </div>
+
+        <div class="workflow-arrow">
+          <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <i class="fas fa-brain"></i>
+            <h3>التحليل الذكي</h3>
+            <p>تحليل البيانات وتقييم مستوى الخطر بالذكاء الاصطناعي</p>
+          </div>
+        </div>
+
+        <div class="workflow-arrow">
+          <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <i class="fas fa-shield-alt"></i>
+            <h3>الاستجابة التلقائية</h3>
+            <p>اتخاذ القرار المناسب وحمايتك فوراً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="use-cases-section">
+      <h2 class="section-title">من يستخدم NetFred؟</h2>
+      <div class="use-cases-grid">
+        <div *ngFor="let useCase of useCases" class="use-case-card">
+          <div class="use-case-badge">{{ useCase.users }}</div>
+          <div class="use-case-icon">
+            <i [class]="useCase.icon"></i>
+          </div>
+          <h3 class="use-case-title">{{ useCase.title }}</h3>
+          <p class="use-case-description">{{ useCase.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="tech-section">
+      <h2 class="section-title">التقنيات المستخدمة</h2>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <i class="fab fa-python"></i>
+          <span>Python</span>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-network-wired"></i>
+          <span>Network Security</span>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-brain"></i>
+          <span>AI/ML</span>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-lock"></i>
+          <span>Encryption</span>
+        </div>
+        <div class="tech-item">
+          <i class="fas fa-database"></i>
+          <span>Big Data</span>
+        </div>
+        <div class="tech-item">
+          <i class="fab fa-linux"></i>
+          <span>Linux</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <div class="cta-card">
+        <i class="fas fa-rocket"></i>
+        <h2>جاهز للبدء؟</h2>
+        <p>حمّل NetFred الآن واستمتع بخصوصية وأمان كاملين</p>
+        <div class="cta-buttons">
+          <a routerLink="/download" class="btn-primary">
+            <i class="fas fa-download"></i>
+            <span>تحميل النظام</span>
+          </a>
+          <a routerLink="/contact" class="btn-secondary">
+            <i class="fas fa-envelope"></i>
+            <span>تواصل معنا</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="page-background">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+</div>

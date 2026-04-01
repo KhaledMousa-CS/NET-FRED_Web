@@ -1,0 +1,175 @@
+<div class="home-page">
+<app-navbar></app-navbar>
+  <!-- Hero Section -->
+  <app-hero-section></app-hero-section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">مميزات قوية لحماية شاملة</h2>
+        <p class="section-description">
+          NetFred يجمع بين أحدث تقنيات الأمن السيبراني لتوفير حماية لا مثيل لها
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <app-feature-card
+          *ngFor="let feature of features"
+          [icon]="feature.icon"
+          [title]="feature.title"
+          [description]="feature.description"
+          [color]="feature.color">
+        </app-feature-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">كيف يعمل NetFred؟</h2>
+        <p class="section-description">
+          نظام متكامل يعمل في الخلفية لحمايتك تلقائياً
+        </p>
+      </div>
+
+      <div class="workflow-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">
+              <i class="fas fa-power-off"></i>
+            </div>
+            <h3 class="timeline-title">التشغيل</h3>
+            <p class="timeline-description">
+              عند تشغيل النظام، يبدأ تلقائياً بتغيير عنوان MAC و IP الخاص بجهازك
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3 class="timeline-title">المراقبة</h3>
+            <p class="timeline-description">
+              يراقب النظام حركة البيانات بشكل مستمر ويحلل كل نشاط في الوقت الفعلي
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="timeline-title">التحليل</h3>
+            <p class="timeline-description">
+              الذكاء الاصطناعي يحلل الأنماط ويكتشف أي محاولة تتبع أو نشاط مشبوه
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="timeline-title">الحماية</h3>
+            <p class="timeline-description">
+              عند اكتشاف خطر، يتخذ النظام القرار المناسب فوراً لحمايتك
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Section -->
+  <section class="audience-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">من يستخدم NetFred؟</h2>
+        <p class="section-description">
+          مصمم لتلبية احتياجات مختلف المستخدمين
+        </p>
+      </div>
+
+      <div class="audience-grid">
+        <div *ngFor="let audience of targetAudience" class="audience-card">
+          <div class="audience-icon">
+            <i [class]="audience.icon"></i>
+          </div>
+          <h3 class="audience-title">{{ audience.title }}</h3>
+          <p class="audience-description">{{ audience.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">ماذا يقول المستخدمون؟</h2>
+        <p class="section-description">
+          آراء حقيقية من مستخدمي NetFred
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div *ngFor="let testimonial of testimonials" class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="user-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+              <h4 class="user-name">{{ testimonial.name }}</h4>
+              <p class="user-role">{{ testimonial.role }}</p>
+            </div>
+          </div>
+          <div class="testimonial-rating">
+            <i *ngFor="let star of [1,2,3,4,5]" class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-comment">{{ testimonial.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="section-container">
+      <div class="cta-card">
+        <i class="fas fa-rocket"></i>
+        <h2 class="cta-title">جاهز لتجربة NetFred؟</h2>
+        <p class="cta-description">
+          انضم لآلاف المستخدمين الذين يثقون في NetFred لحماية خصوصيتهم
+        </p>
+        <div class="cta-buttons">
+          <a routerLink="/download" class="btn-primary">
+            <i class="fas fa-download"></i>
+            <span>تحميل مجاني</span>
+          </a>
+          <a routerLink="/features" class="btn-secondary">
+            <i class="fas fa-info-circle"></i>
+            <span>معرفة المزيد</span>
+          </a>
+        </div>
+        <p class="cta-note">
+          <i class="fas fa-check-circle"></i>
+          مجاني 100% • مفتوح المصدر • لا يتطلب بطاقة ائتمان
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+</div>

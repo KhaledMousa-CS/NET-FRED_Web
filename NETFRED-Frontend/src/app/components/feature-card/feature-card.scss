@@ -1,0 +1,99 @@
+.feature-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: var(--card-color);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px var(--card-color);
+
+    .icon-wrapper {
+      transform: scale(1.1) rotate(5deg);
+      background: var(--card-color);
+    }
+
+    .card-glow {
+      opacity: 0.3;
+    }
+  }
+
+  .icon-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+
+    i {
+      font-size: 2rem;
+      color: var(--card-color);
+      transition: all 0.3s ease;
+    }
+  }
+
+  .feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ffffff, var(--card-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .feature-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+  }
+
+  .card-glow {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--card-color) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .feature-card {
+    padding: 2rem;
+
+    .icon-wrapper {
+      width: 60px;
+      height: 60px;
+
+      i {
+        font-size: 1.75rem;
+      }
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+    }
+  }
+}

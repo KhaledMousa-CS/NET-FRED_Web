@@ -1,0 +1,99 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Top Section -->
+    <div class="footer-top">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <i class="fas fa-shield-alt"></i>
+          <span class="brand-name">NetFred</span>
+        </div>
+        <p class="brand-description">
+          نظام حماية متكامل للخصوصية والأمان على الإنترنت. نحمي هويتك ونكشف أي محاولة تتبع بذكاء اصطناعي متقدم.
+        </p>
+        <div class="social-links">
+          <a 
+            *ngFor="let social of socialLinks" 
+            [href]="social.url" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+            class="social-link">
+            <i [class]="social.icon"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h3 class="footer-title">روابط سريعة</h3>
+        <ul class="links-list">
+          <li *ngFor="let link of quickLinks">
+            <a [routerLink]="link.route" class="footer-link">
+              <i class="fas fa-chevron-left"></i>
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div class="footer-links">
+        <h3 class="footer-title">موارد</h3>
+        <ul class="links-list">
+          <li *ngFor="let resource of resources">
+            <a [routerLink]="resource.route" class="footer-link">
+              <i class="fas fa-chevron-left"></i>
+              {{ resource.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-newsletter">
+        <h3 class="footer-title">اشترك في النشرة</h3>
+        <p class="newsletter-description">
+          احصل على آخر التحديثات والأخبار الأمنية
+        </p>
+        <form class="newsletter-form">
+          <input 
+            type="email" 
+            placeholder="بريدك الإلكتروني" 
+            class="newsletter-input"
+            required>
+          <button type="submit" class="newsletter-button">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Section -->
+    <div class="footer-bottom">
+      <div class="copyright">
+        <p>© {{ currentYear }} NetFred. جميع الحقوق محفوظة.</p>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="/privacy" class="bottom-link">سياسة الخصوصية</a>
+        <span class="separator">|</span>
+        <a href="/terms" class="bottom-link">شروط الاستخدام</a>
+        <span class="separator">|</span>
+        <a href="/cookies" class="bottom-link">سياسة الكوكيز</a>
+      </div>
+      <button class="scroll-top" (click)="scrollToTop()" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="footer-bg">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+  </div>
+</footer>

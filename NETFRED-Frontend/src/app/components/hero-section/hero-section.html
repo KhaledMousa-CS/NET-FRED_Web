@@ -1,0 +1,136 @@
+<section class="hero-section">
+  <!-- Animated Background -->
+  <div class="hero-background">
+    <div class="bg-grid"></div>
+    <div class="bg-gradient gradient-1"></div>
+    <div class="bg-gradient gradient-2"></div>
+    <div class="floating-elements">
+      <div class="floating-icon icon-1"><i class="fas fa-shield-alt"></i></div>
+      <div class="floating-icon icon-2"><i class="fas fa-lock"></i></div>
+      <div class="floating-icon icon-3"><i class="fas fa-user-secret"></i></div>
+      <div class="floating-icon icon-4"><i class="fas fa-fingerprint"></i></div>
+      <div class="floating-icon icon-5"><i class="fas fa-key"></i></div>
+    </div>
+  </div>
+
+  <div class="hero-container">
+    <!-- Main Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-shield-alt"></i>
+        <span>نظام الحماية الأذكى في 2026</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-main">NetFred</span>
+        <span class="title-subtitle">{{ typedText }}<span class="cursor">|</span></span>
+      </h1>
+
+      <p class="hero-description">
+        نظام حماية متكامل يجمع بين إخفاء الهوية، كشف التتبع الذكي، وتحليل السلوك في الوقت الفعلي.
+        حماية شاملة للباحثين، الصحفيين، وخبراء الأمن السيبراني.
+      </p>
+
+      <!-- Features List -->
+      <div class="hero-features">
+        <div *ngFor="let feature of features" class="feature-item">
+          <i [class]="feature.icon"></i>
+          <span>{{ feature.text }}</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions">
+        <a routerLink="/download" class="btn btn-primary">
+          <i class="fas fa-download"></i>
+          <span>تحميل النظام</span>
+        </a>
+        <button class="btn btn-secondary" (click)="scrollToFeatures()">
+          <i class="fas fa-play-circle"></i>
+          <span>شاهد كيف يعمل</span>
+        </button>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="badge-item">
+          <i class="fas fa-check-circle"></i>
+          <span>مفتوح المصدر</span>
+        </div>
+        <div class="badge-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>آمن 100%</span>
+        </div>
+        <div class="badge-item">
+          <i class="fas fa-code"></i>
+          <span>للباحثين والمطورين</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Visual -->
+    <div class="hero-visual">
+      <div class="visual-container">
+        <!-- Main Screen -->
+        <div class="screen-mockup">
+          <div class="screen-header">
+            <div class="screen-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="screen-title">NetFred Dashboard</div>
+          </div>
+          <div class="screen-content">
+            <div class="status-indicator">
+              <div class="status-light active"></div>
+              <span>محمي</span>
+            </div>
+            <div class="ip-display">
+              <div class="ip-label">عنوان IP الحالي</div>
+              <div class="ip-value">••••.••••.••••.••••</div>
+            </div>
+            <div class="stats-mini">
+              <div class="stat-item">
+                <i class="fas fa-eye-slash"></i>
+                <span>التتبع: محظور</span>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-lock"></i>
+                <span>الاتصال: مشفر</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="visual-circles">
+          <div class="circle circle-1"></div>
+          <div class="circle circle-2"></div>
+          <div class="circle circle-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="hero-stats">
+    <div class="stats-container">
+      <div *ngFor="let stat of stats" class="stat-card">
+        <i [class]="stat.icon"></i>
+        <div class="stat-content">
+          <div class="stat-value">{{ stat.value }}{{ stat.suffix }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+    <span>اسحب للأسفل</span>
+  </div>
+</section>
